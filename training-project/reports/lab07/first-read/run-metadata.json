@@ -1,0 +1,12 @@
+{
+  "status": "execution failure",
+  "failure": "No uniquely extractable valid action request.",
+  "adapter": "agy",
+  "requested_model": "gemini-4-hydrogen-low",
+  "evidence_kind": "live provider invocation",
+  "provider_process_seconds": 3.9689999999999372,
+  "timing_boundary": "One AGY process invocation through completion; excludes later retrieval and evaluation.",
+  "semantic_judgment": "not performed",
+  "next_model_request_count": 0,
+  "consumption": "Full provider envelope preserved; missing usage is unknown, not zero."
+}
