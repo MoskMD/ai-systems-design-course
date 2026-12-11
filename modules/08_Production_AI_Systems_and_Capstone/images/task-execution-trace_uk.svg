@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="840" viewBox="0 0 1120 840" role="img" aria-labelledby="title desc">
+  <title id="title">Одне завдання, ініційовані ним операції та окреме оцінювання відповіді</title>
+  <desc id="desc">Сконструйована траса виконання на боці застосунку. Завдання T-4 триває від нуля до одинадцяти секунд та ініціює підготовку джерел від нуля до однієї, виклик моделі I-4a від однієї до чотирьох зі збоєм через обмеження використання, очікування повторної спроби від чотирьох до шести, виклик моделі I-4b від шести до десяти з поверненням відповіді та перевірки доставлення від десяти до одинадцяти. З’єднувальні гілки визначають завдання, що ініціює операції, а не передавання даних. Після повернення пояснення застосунком оцінювач-людина оцінює доставлену відповідь поза інтервалом завдання. Часові значення ілюстративні, не виміряні.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#425a70"/></marker>
+    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#172c40;font-size:15px}.title{font-size:23px;font-weight:700}.head{font-weight:700;font-size:16px}.small{font-size:16px}.time{font-size:16px;font-weight:700}.branch{fill:none;stroke:#425a70;stroke-width:2;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1120" height="840" fill="#fff"/>
+  <text x="30" y="35" class="title">Траса виконання: одне завдання пояснення передумов та його операції</text>
+  <text x="30" y="64">Сконструйований приклад • годинник застосунку • послідовні операції</text>
+  <path d="M65 170 V577" fill="none" stroke="#425a70" stroke-width="2"/>
+  <path d="M65 257 H108" class="branch"/>
+  <path d="M65 337 H108" class="branch"/>
+  <path d="M65 417 H108" class="branch"/>
+  <path d="M65 497 H108" class="branch"/>
+  <path d="M65 577 H108" class="branch"/>
+  <path d="M600 609 V697" class="branch" stroke-dasharray="7 5"/>
+  <rect x="30" y="90" width="1060" height="80" rx="8" fill="#e8f0f7" stroke="#496b88" stroke-width="2"/>
+  <text x="50" y="121" class="head">Завдання T-4 — пояснити, чому пошук на основі ембедингів потребує ембедингу запиту</text>
+  <text x="1070" y="121" text-anchor="end" class="time">0–11 с</text>
+  <text x="50" y="150">Від прийняття питання до кінцевого результату, повернутого застосунком; лише читання</text>
+  <text x="110" y="202" class="small">Гілки позначають T-4 як завдання, що ініціює операції. Рядки читаються згори вниз.</text>
+  <rect x="110" y="225" width="980" height="64" rx="7" fill="#f4f7fa" stroke="#8296a6"/>
+  <text x="130" y="251" class="head">Пошук джерел і підготовка запиту</text>
+  <text x="1070" y="251" text-anchor="end" class="time">0–1 с</text>
+  <text x="130" y="276">Визначити знімок джерел, <tspan font-weight="700">версію індексу</tspan> та свідчення, допущені до запиту</text>
+  <rect x="110" y="305" width="980" height="64" rx="7" fill="#fff0ec" stroke="#b7644b"/>
+  <text x="130" y="331" class="head">Виклик моделі I-4a — збій через обмеження використання</text>
+  <text x="1070" y="331" text-anchor="end" class="time">1–4 с</text>
+  <text x="130" y="356">Тіло відповіді не повернуто; недоступні дані використання не означають нуль</text>
+  <rect x="110" y="385" width="980" height="64" rx="7" fill="#fff7e7" stroke="#af8a42"/>
+  <text x="130" y="411" class="head">Застосунок очікує перед однією дозволеною подальшою спробою</text>
+  <text x="1070" y="411" text-anchor="end" class="time">4–6 с</text>
+  <text x="130" y="436">Політика повторних спроб дозволяє це очікування та спробу; час залишається частиною T-4</text>
+  <rect x="110" y="465" width="980" height="64" rx="7" fill="#edf7f1" stroke="#528569"/>
+  <text x="130" y="491" class="head">Виклик моделі I-4b — повернуто повну відповідь</text>
+  <text x="1070" y="491" text-anchor="end" class="time">6–10 с</text>
+  <text x="130" y="516">Завершений обмін із сервісом не встановлює якості пояснення</text>
+  <rect x="110" y="545" width="980" height="64" rx="7" fill="#f4f7fa" stroke="#8296a6"/>
+  <text x="130" y="571" class="head">Застосунок перевіряє умови доставлення та повертає пояснення</text>
+  <text x="1070" y="571" text-anchor="end" class="time">10–11 с</text>
+  <text x="130" y="596">Задекларований інтервал завдання застосунку завершується повернутим результатом</text>
+  <text x="620" y="652" class="small">Доставлене пояснення — вхід до подальшого оцінювання</text>
+  <rect x="110" y="700" width="980" height="80" rx="8" fill="#f1effb" stroke="#7c6caa" stroke-width="2"/>
+  <text x="130" y="731" class="head">Оцінювач-людина оцінює фактичну відповідь за рубрикою оцінювання</text>
+  <text x="130" y="760">Після доставлення; поза задекларованим інтервалом завдання застосунку 0–11 с</text>
+  <text x="30" y="817" class="small">Ілюстративний вибраний шлях: приховані часові дані сервісу, інші результати та оцінку якості не показано.</text>
+</svg>

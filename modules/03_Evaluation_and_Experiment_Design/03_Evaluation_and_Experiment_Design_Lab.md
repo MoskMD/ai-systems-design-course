@@ -1,5 +1,7 @@
 # Module 03: Evaluation and Experiment Design — Laboratory
 
+Last updated: 2026-12-04
+
 > **Status:** Ready for Students — English laboratory and Ukrainian translation approved by the instructor on 2026-10-04
 
 ## Goal
@@ -74,16 +76,26 @@ Keep provider credentials outside commands, files, screenshots, commits, and sub
 
 ## Starting state
 
-Create the branch from the completed Laboratory 02 branch:
+### Personal branch
+
+Start from the completed `lab02/STUDENT-ID` branch. Replace `STUDENT-ID` with your identifier. Create the branch only from a clean working tree. If `lab03/STUDENT-ID` already exists, do not recreate it: run `git switch lab03/STUDENT-ID` and check its name.
+
+```text
+git switch lab02/STUDENT-ID
+git switch -c lab03/STUDENT-ID
+git branch --show-current
+```
+
+Run the commands one at a time. Stop if a command fails. Continue only if `git branch --show-current` shows `lab03/STUDENT-ID`.
+
+After checking the branch, enter the project directory and set the vault path:
 
 ```powershell
-git switch lab02/<student-id>
-git switch -c lab03/<student-id>
 cd .\training-project
 $vault = "C:\absolute\path\to\ai-systems-learning-vault"
 ```
 
-Linux and macOS use the same Git commands, `cd training-project`, and `vault="/absolute/path/to/ai-systems-learning-vault"`.
+Linux and macOS use `cd training-project` and `vault="/absolute/path/to/ai-systems-learning-vault"`.
 
 The student writes only under `training-project/reports/` and `training-project/student/`. The course provides and controls `cases/lab03/`, `instructions/lab03/`, `schemas/`, `platform/`, and `tests/public/`.
 
@@ -466,6 +478,18 @@ Do not edit student evidence or amend the commit after verification. Only the Gi
 ## Final verification
 
 The complete work is ready for demonstration only when the public tests pass, the report and completion status agree, the exact branch head passes `lab03 verify`, and the post-commit submission files exist without changing committed evidence. `passed-partial` accepts an honest incomplete package for defense of the stopping condition but does not satisfy the complete-laboratory expected result.
+
+### GitHub branch check before submission
+
+After the push described above, check the branch in your fork before submitting in Teams. Replace `STUDENT-ID` with your identifier. Run the commands in order. The first two must show your fork as `origin` for fetch and push and `lab03/STUDENT-ID` as the current branch.
+
+```text
+git remote -v
+git branch --show-current
+git ls-remote --exit-code origin refs/heads/lab03/STUDENT-ID
+```
+
+The last command must return the full final commit hash recorded by verification. If the branch is missing, a command fails, or the hashes differ, resolve the discrepancy before submitting. Do not force-push.
 
 ## Submission artifacts
 

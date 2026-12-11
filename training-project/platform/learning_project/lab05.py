@@ -723,6 +723,7 @@ def run_generation_agy(
         "agy", "--print", prompt, "--model", cast(str, model_id),
         "--json-schema", schema_path.resolve().as_posix(),
         "--output-format", "json", "--print-timeout", "5m",
+        "--settings", json.dumps({"useG1Credits": False}),
     ]
     if platform.system() != "Windows":
         command.append("--sandbox")

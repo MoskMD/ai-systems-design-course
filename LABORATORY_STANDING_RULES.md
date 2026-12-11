@@ -25,6 +25,10 @@ A report without either mandatory section, without an explicit goal-attainment j
 
 The report includes every required checkpoint screenshot named in that laboratory, including its final-verification screenshot. Each screenshot must uniquely identify the author and the date of capture: the operating-system account or GitHub login and the system date must be visible in the image (`Get-Date` or `date` in the same terminal, or the visible clock). A caption in the report does not replace that visible identification. A screenshot records the student's own execution; an authored illustration, copied output, or placeholder image is not a checkpoint screenshot.
 
+Every report figure has a visible descriptive caption immediately below the image: `Рисунок 1 — Checkpoint title` (with the title in Ukrainian). Number figures sequentially from 1 throughout the report. Before each figure, the narrative refers to its number, for example: “Знімок контрольної точки показано на рисунку 1”. Markdown alternative text and a filename replace neither a caption nor an in-text reference.
+
+The fixture supplies captions and references; the student retains them and connects the description to the actual observation. The prepare-report command only embeds images; it does not generate captions, references or conclusions. When the laboratory permits removing an unstarted checkpoint for an honest partial result, remove its image, caption and reference together and renumber the remaining figures without renaming screenshot files. Initialization never overwrites an existing report: make any required presentation changes in the source REPORT.md before the final commit, then repeat the laboratory's prescribed verification and submission preparation; do not retrospectively edit committed evidence.
+
 The submitted package identifies the student's GitHub fork, personal branch, and complete commit hash. Normally all three appear in the report identity section. When a laboratory explicitly uses commit-first verification and therefore cannot place a commit's own hash inside that commit, the committed source report contains the fork and branch, while the generated verification evidence contains the complete final hash. No separate Microsoft Teams cover message or text-field notification is required; the student attaches only the files listed by that laboratory.
 
 A one-page report cannot receive a high mark.
@@ -32,6 +36,8 @@ A one-page report cannot receive a high mark.
 The submitted narrative report is written in Ukrainian.
 
 ## Submission
+
+Before submitting in Teams, push the final personal branch to `origin` (your GitHub fork, not the course repository) and verify that the named branch on GitHub points to the commit specified by the laboratory. For exact-HEAD verification this is the full verified hash; if the laboratory explicitly requires a later packaging commit, the branch points to that packaging commit while the report identifies the verified evidence commit. A fork link or a local verification result is not proof of a push.
 
 Reports are uploaded to the corresponding Microsoft Teams assignment. The narrative report is one Markdown file named `REPORT.md`. That file is attached directly; a link is not a submission.
 

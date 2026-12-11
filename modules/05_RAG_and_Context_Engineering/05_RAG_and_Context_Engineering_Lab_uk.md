@@ -1,5 +1,7 @@
 # Модуль 05: **RAG** та інженерія контексту — Лабораторна робота
 
+Last updated: 2026-12-04
+
 > **Статус:** Ready for Students — англомовну лабораторну роботу та український переклад затверджено викладачем 2026-10-27
 
 ## Мета
@@ -53,7 +55,7 @@
 - Завершено лабораторні роботи 01–04.
 - Поточний випуск `training-project` синхронізовано та його залежності встановлено відповідно до інструкцій проєкту.
 - Автентифікований доступ AGY із лабораторної роботи 02.
-- Каталог моделей AGY містить `gemini-3.8-flash-medium`, і квота AGY достатня для шести запусків генерування.
+- Каталог моделей AGY містить `gemini-4-hydrogen-medium`, і квота AGY достатня для шести запусків генерування.
 - Форк репозиторію курсу з дозволом на створення та відправлення особистої гілки.
 - Робоча станція Windows з обліковим записом локального адміністратора або робоча станція Linux чи macOS з еквівалентними правами на встановлення залежностей проєкту та запис у дереві репозиторію. Лабораторні роботи курсу передбачають права адміністратора в Windows і не адаптовані для облікових записів Windows з обмеженими правами.
 
@@ -68,19 +70,29 @@
 - **спільний протокол експерименту** (**Shared experiment protocol**) `SEP-05-1`, три **випадки для оцінювання** розроблення, дві конфігураційні ролі, рубрику з двома перевірками та п'ять **умов прийняття**;
 - команди проєкту, детерміновані верифікатори та фікстуру звіту лабораторної роботи 05.
 
-Створіть особисту гілку лабораторної роботи 05 від завершеної гілки лабораторної роботи 04. Ініціалізуйте вихідний звіт і каталог знімків екрана до виконання будь-якої операції лабораторної роботи 05.
+Ініціалізуйте вихідний звіт і каталог знімків екрана до виконання будь-якої операції лабораторної роботи 05.
+
+### Особиста гілка
+
+Почніть із завершеної гілки `lab04/STUDENT-ID`. Замініть `STUDENT-ID` своїм ідентифікатором. Створюйте гілку лише за чистого робочого дерева. Якщо `lab05/STUDENT-ID` уже існує, не створюйте її повторно: перейдіть на неї командою `git switch lab05/STUDENT-ID` і перевірте її назву.
+
+```text
+git switch lab04/STUDENT-ID
+git switch -c lab05/STUDENT-ID
+git branch --show-current
+```
+
+Команди виконують по черзі. Якщо команда завершується помилкою, зупиніться. Продовжуйте лише якщо `git branch --show-current` показує `lab05/STUDENT-ID`.
 
 ## Кроки
 
-### Крок студента 1 — Створити гілку та ініціалізувати шлях звіту
+### Крок студента 1 — Ініціалізувати звіт
 
 Виконуйте команди з кореня репозиторію.
 
 Windows PowerShell:
 
 ```powershell
-git switch lab04/<student-id>
-git switch -c lab05/<student-id>
 cd .\training-project
 New-Item -ItemType Directory -Force reports/lab05/screenshots | Out-Null
 if (-not (Test-Path reports/lab05/REPORT.md)) { Copy-Item fixtures/lab05/REPORT.md reports/lab05/REPORT.md }
@@ -89,8 +101,6 @@ if (-not (Test-Path reports/lab05/REPORT.md)) { Copy-Item fixtures/lab05/REPORT.
 Linux і macOS:
 
 ```bash
-git switch lab04/<student-id>
-git switch -c lab05/<student-id>
 cd training-project
 mkdir -p reports/lab05/screenshots
 test -f reports/lab05/REPORT.md || cp fixtures/lab05/REPORT.md reports/lab05/REPORT.md
@@ -403,7 +413,7 @@ uv run learning-project lab05 verify-context-construction --report-dir reports/l
 
 **Обмежений запит до моделі** має вже існувати за шляхом `reports/lab05/context-construction/bounded-model-request.json` та ідентифікувати `BMR-05-1`. Студент повинен мати автентифікований доступ AGY з лабораторної роботи 02. Виконуваний шлях не потребує платного виклику API. Квота AGY та час очікування провайдера залишаються зовнішніми обмеженнями доступності.
 
-З `AI_Systems_Design/training-project` студент виконує кожну команду в кроках студента 11–13. Перед підготовкою випадків генерування студент виконує `agy models` і підтверджує наявність `gemini-3.8-flash-medium`. Якщо ідентифікатор моделі відсутній або квота AGY недоступна, студент зупиняється без зміни спільного протоколу експерименту та зберігає відображене повідомлення про доступність для діагностики.
+З `AI_Systems_Design/training-project` студент виконує кожну команду в кроках студента 11–13. Перед підготовкою випадків генерування студент виконує `agy models` і підтверджує наявність `gemini-4-hydrogen-medium`. Якщо ідентифікатор моделі відсутній або квота AGY недоступна, студент зупиняється без зміни спільного протоколу експерименту та зберігає відображене повідомлення про доступність для діагностики.
 
 ### Крок студента 11 — Підготувати випадки генерування
 
@@ -413,8 +423,8 @@ Windows PowerShell:
 agy models
 uv run learning-project lab05 prepare-generation-cases `
   --report-dir reports/lab05 `
-  --baseline-model-id gemini-3.8-flash-medium `
-  --candidate-model-id gemini-3.8-flash-medium `
+  --baseline-model-id gemini-4-hydrogen-medium `
+  --candidate-model-id gemini-4-hydrogen-medium `
   --by "<student-id>"
 ```
 
@@ -424,8 +434,8 @@ Linux і macOS:
 agy models
 uv run learning-project lab05 prepare-generation-cases \
   --report-dir reports/lab05 \
-  --baseline-model-id gemini-3.8-flash-medium \
-  --candidate-model-id gemini-3.8-flash-medium \
+  --baseline-model-id gemini-4-hydrogen-medium \
+  --candidate-model-id gemini-4-hydrogen-medium \
   --by "<student-id>"
 ```
 
@@ -777,6 +787,19 @@ uv run learning-project prepare-report reports/lab05/REPORT.md
 6. `learning-project prepare-report reports/lab05/REPORT.md` формує `reports/lab05/submission/REPORT.md` із шістьма вбудованими зображеннями.
 
 Невдала перевірка є умовою зупинки, а не дозволом видалити чи перезаписати зафіксовані свідчення. Збережіть повідомлення про невдачу та дотримуйтеся шляху зупинки, названого у відповідному кроці студента.
+
+### Перевірка гілки на GitHub перед поданням
+
+Перед поданням у Teams надішліть перевірений коміт особистої гілки до свого форка. Замініть `STUDENT-ID` своїм ідентифікатором. Виконайте команди по черзі. Перші дві мають показати ваш форк як `origin` для отримання й надсилання змін та поточну гілку `lab05/STUDENT-ID`.
+
+```text
+git remote -v
+git branch --show-current
+git push -u origin HEAD
+git ls-remote --exit-code origin refs/heads/lab05/STUDENT-ID
+```
+
+Хеш із останньої команди має збігатися з повним хешем остаточного коміту в результаті перевірки. Якщо гілку не знайдено, команда завершилася помилкою або хеш не збігається, не подавайте роботу, доки не усунете розбіжність. Не використовуйте примусове надсилання.
 
 ## Артефакти для подання
 

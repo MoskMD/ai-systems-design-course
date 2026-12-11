@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-labelledby="title description">
+  <title id="title">Model-service selection and unified access</title>
+  <desc id="description">An illustrative interaction with an eligible selected service. The application supplies request characteristics to a model router, which selects an eligible service under a declared policy. The selected service identity is supplied to the model gateway. The application supplies the bounded model request to the gateway, which translates and sends the request to the selected service. The service returns a response or failure through the gateway to the application. Dashed arrows show selection information; solid arrows show requests and returns. Fixed selection, no eligible service, retries, human evaluation and internal inference operations are not drawn. The components need not be separately deployed.</desc>
+  <defs>
+    <marker id="flow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#235b74"/></marker>
+    <marker id="selection" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#607b8b"/></marker>
+  </defs>
+  <rect width="1120" height="620" fill="#fff"/>
+  <g font-family="sans-serif" fill="#152e3b" font-size="17">
+    <text x="560" y="32" text-anchor="middle" font-size="21">Choosing a service is distinct from invoking the service</text>
+    <g fill="#edf4f7" stroke="#235b74" stroke-width="2">
+      <rect x="30" y="285" width="240" height="110" rx="8"/>
+      <rect x="410" y="70" width="280" height="110" rx="8"/>
+      <rect x="410" y="285" width="280" height="110" rx="8"/>
+      <rect x="850" y="285" width="240" height="110" rx="8"/>
+    </g>
+    <text x="150" y="317" text-anchor="middle">Application</text>
+    <text x="150" y="350" text-anchor="middle" font-size="16">Prepares the</text>
+    <text x="150" y="376" text-anchor="middle" font-size="16" font-weight="bold">bounded model request</text>
+    <text x="550" y="103" text-anchor="middle" font-weight="bold">Model router</text>
+    <text x="550" y="135" text-anchor="middle" font-size="16">Selects an eligible service</text>
+    <text x="550" y="160" text-anchor="middle" font-size="16">under a declared policy</text>
+    <text x="550" y="317" text-anchor="middle" font-weight="bold">Model gateway</text>
+    <text x="550" y="350" text-anchor="middle" font-size="16">Translates requests and returns;</text>
+    <text x="550" y="376" text-anchor="middle" font-size="16">manages authorized access</text>
+    <text x="970" y="317" text-anchor="middle">Selected model service</text>
+    <text x="970" y="352" text-anchor="middle" font-size="16">Runs model <tspan font-weight="bold">inference</tspan></text>
+    <path d="M150 285 V125 H410" fill="none" stroke="#607b8b" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#selection)"/>
+    <text x="170" y="103" font-size="16">Request characteristics</text>
+    <path d="M550 180 V285" fill="none" stroke="#607b8b" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#selection)"/>
+    <text x="572" y="225" font-size="16">Selected service identity</text>
+    <path d="M270 325 H410" fill="none" stroke="#235b74" stroke-width="2" marker-end="url(#flow)"/>
+    <text x="340" y="308" text-anchor="middle" font-size="16">Request</text>
+    <path d="M690 325 H850" fill="none" stroke="#235b74" stroke-width="2" marker-end="url(#flow)"/>
+    <text x="770" y="280" text-anchor="middle" font-size="16"><tspan x="770">Translated</tspan><tspan x="770" dy="22">request</tspan></text>
+    <path d="M970 395 V450 H750 V370 H690" fill="none" stroke="#235b74" stroke-width="2" marker-end="url(#flow)"/>
+    <text x="870" y="480" text-anchor="middle" font-size="16">Response or failure</text>
+    <path d="M550 395 V520 H150 V395" fill="none" stroke="#235b74" stroke-width="2" marker-end="url(#flow)"/>
+    <text x="350" y="505" text-anchor="middle" font-size="16">Normalized response or failure</text>
+    <path d="M35 565 H100" fill="none" stroke="#607b8b" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#selection)"/>
+    <text x="115" y="571" font-size="16">Selection information</text>
+    <path d="M410 565 H475" fill="none" stroke="#235b74" stroke-width="2" marker-end="url(#flow)"/>
+    <text x="490" y="571" font-size="16">Requests and returns</text>
+    <text x="35" y="604" font-size="15">Illustrative interaction, not a deployment requirement; evaluation and retry branches are omitted.</text>
+  </g>
+</svg>

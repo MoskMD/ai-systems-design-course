@@ -1,5 +1,7 @@
 # Module 07: Agents and Multi-Agent Systems — Laboratory
 
+Last updated: 2026-12-04
+
 > **Status:** Ready for Students — approved for publication by the instructor on 2026-11-20
 
 ## Goal
@@ -57,7 +59,19 @@ The teaching example applies the general control approach to explaining why a **
 
 The student runs the actual route and separately acts as **human evaluator**. The application owns source access, admission, permission checks, invocation, observation delivery and stopping limits. The **canonical knowledge collection** remains unchanged. Workspace report/runtime outputs are not accepted knowledge. The experiment does not implement a **multi-agent system** or another retrieval algorithm.
 
-All commands below run from the synchronized `training-project` directory. Replace `<student-id>` with the personal branch identifier; create that branch using the course Git procedure before initialization. Do not begin model execution before the source report exists.
+Run the subsequent laboratory commands from the synchronized `training-project` directory. Do not begin model execution before the source report exists.
+
+### Personal branch
+
+Start from the completed `lab06/STUDENT-ID` branch. Replace `STUDENT-ID` with your identifier. Create the branch only from a clean working tree. If `lab07/STUDENT-ID` already exists, do not recreate it: run `git switch lab07/STUDENT-ID` and check its name.
+
+```text
+git switch lab06/STUDENT-ID
+git switch -c lab07/STUDENT-ID
+git branch --show-current
+```
+
+Run the commands one at a time. Stop if a command fails. Continue only if `git branch --show-current` shows `lab07/STUDENT-ID`.
 
 ## Steps
 
@@ -87,7 +101,7 @@ Student Step 1 stops after the operation returns candidate passages. The candida
 
 ### Inputs and responsibilities
 
-The student starts from the cumulative `training-project` with the supported `uv` environment from Laboratories 01–06. The student needs authenticated AGY access with available no-cost allowance. The example uses the currently verified model identifier `gemini-3.8-flash-low`; `agy models` must list the identifier before execution. A successful catalogue request does not prove remaining quota or model capacity. The command disables paid-credit opt-in through `useG1Credits: false`; the student must stop on exhaustion rather than purchase credits for the exercise.
+The student starts from the cumulative `training-project` with the supported `uv` environment from Laboratories 01–06. The student needs authenticated AGY access with available no-cost allowance. The example uses the currently verified model identifier `gemini-4-hydrogen-low`; `agy models` must list the identifier before execution. A successful catalogue request does not prove remaining quota or model capacity. The command disables paid-credit opt-in through `useG1Credits: false`; the student must stop on exhaustion rather than purchase credits for the exercise.
 
 The course supplies `cases/lab07/accessible-passages.json`, a read-only synthetic source resource identified as `S-AGENT/v1`. The passages instantiate Module 07 Section 1.3; the resource is not a change to the **canonical knowledge collection** accepted in Laboratory 06.
 
@@ -109,10 +123,14 @@ From `training-project`, run the following commands in Windows PowerShell or a L
 
 ```text
 agy models
-uv run learning-project lab07 run-first-action --model gemini-3.8-flash-low --output-dir reports/lab07/first-read
+uv run learning-project lab07 run-first-action --model gemini-4-hydrogen-low --output-dir reports/lab07/first-read
 ```
 
 The command reserves a create-only attempt and writes the exact action-selection **bounded model request** before invoking AGY. The three request fields are `task instruction`, `supplied source evidence` and `output contract`. The operation schema is part of the output contract, not a separate AGY schema-repair turn. The model returns a proposed action; application code performs the permitted search. No model tool call executes the search directly.
+
+Laboratory 07 commands print one result field per line by default. Paths are printed as ordinary paths, without JSON escaping; on Windows, for example, `trace: reports\lab07\first-read\trace.json`. Add `--json` to the same command when a script needs machine-readable output. Backslashes are escaped in JSON strings; this does not change the actual path.
+
+New requests store `output contract` as an object with an `instruction` string and a nested `schema` object. `provider-response.json` deliberately retains the original process streams as strings, so escaped quotes and line breaks there are not a formatting defect. Inspect extracted actions in `action.json` and explanations or refusals in `generation/outcome.json`; do not edit raw provider evidence. Existing attempts remain immutable and can be continued and verified in their original request format.
 
 Open the generated files in the editor:
 
@@ -142,7 +160,7 @@ The student continues the original task: explain why a **query embedding** is ne
 
 ### Inputs and application limits
 
-Use the completed `reports/lab07/first-read` from Student Step 1 and the unchanged course resource `cases/lab07/accessible-passages.json`. Continue only after the first-read checks establish `candidates returned` and a nonempty candidate list. The continuation validates the retained request, action and trace by replaying the captured response against the course resource without calling a provider. The original capture remains unchanged. Authenticated AGY access with available no-cost allowance is still required; stop on unavailability or exhaustion. The requested model identifier remains `gemini-3.8-flash-low`; the provider envelope does not independently attest the served model or account.
+Use the completed `reports/lab07/first-read` from Student Step 1 and the unchanged course resource `cases/lab07/accessible-passages.json`. Continue only after the first-read checks establish `candidates returned` and a nonempty candidate list. The continuation validates the retained request, action and trace by replaying the captured response against the course resource without calling a provider. The original capture remains unchanged. Authenticated AGY access with available no-cost allowance is still required; stop on unavailability or exhaustion. The requested model identifier remains `gemini-4-hydrogen-low`; the provider envelope does not independently attest the served model or account.
 
 The application owns the following limits:
 
@@ -157,7 +175,7 @@ From `training-project`, run the following commands in Windows PowerShell or a L
 
 ```text
 agy models
-uv run learning-project lab07 continue-adaptive --first-action-dir reports/lab07/first-read --model gemini-3.8-flash-low --output-dir reports/lab07/adaptive
+uv run learning-project lab07 continue-adaptive --first-action-dir reports/lab07/first-read --model gemini-4-hydrogen-low --output-dir reports/lab07/adaptive
 ```
 
 The output directory is create-only. If the model identifier is absent, the first-read capture is missing or inconsistent, or any reserved output exists, stop and preserve the available files. Do not overwrite an attempt or repeat the model call to obtain a favorable choice.
@@ -166,7 +184,7 @@ Open the generated files in the editor. Paths below are relative to `reports/lab
 
 - `attempt.json` preserves the source resource, complete first-read capture, requested model and application limits.
 - `decision-N/selection-record.json`, where `N` is 1–3, records actual candidates, admission checks, exclusions and remaining **context budget** before decision `N`. The concrete first path is `reports/lab07/adaptive/decision-1/selection-record.json`.
-- `decision-N/request.json` preserves the action-selection **bounded model request**. Only admitted passages appear as **supplied source evidence**. Selected completed-read information or a preceding generation return appears as quoted task-progress data inside the **task instruction**, not a fourth field or another source passage.
+- `decision-N/request.json` preserves the action-selection **bounded model request**. Only admitted passages appear as **supplied source evidence**. In new action-selection requests, **task instruction** is an object: `instruction` contains the task and the data-boundary instruction, while `task-progress data` contains selected completed-read information or the preceding generation return as a nested object. This is quoted data within the task instruction, not a fourth top-level field or another source passage.
 - `decision-N/action.json` and `decision-N/trace.json` distinguish the actual requested action, application permission, executed input and operation return. A stop proposal or denied action has no executed operation input.
 - `decision-N/generation/request.json` and `decision-N/generation/outcome.json` exist when generation is invoked and a structurally valid outcome is extracted. The generation **bounded model request** uses the same admitted passages, the original question and the inherited citation/**refusal** conditions, not the entire retained history.
 - Each invoked model call preserves `provider-response.json` and `call-metadata.json` beside the corresponding request. The complete provider envelope remains separate from the extracted action or outcome; a failed call may have no extracted file.
@@ -198,7 +216,7 @@ The student records the comparison conditions before the fixed call:
 
 - **Task and starting evidence:** the original question and exact retained first-read capture already used by the adaptive attempt; no extra passage is preloaded.
 - **Available resources and permissions:** unchanged `cases/lab07/accessible-passages.json`, two-operation **tool inventory**, no canonical writes and create-only local outputs.
-- **Model and acquisition:** requested `gemini-3.8-flash-low`, provider-default generation settings, `useG1Credits: false`, one attempt per call, no repair turn or retry. The served model and account are not independently attested by the envelope.
+- **Model and acquisition:** requested `gemini-4-hydrogen-low`, provider-default generation settings, `useG1Credits: false`, one attempt per call, no repair turn or retry. The served model and account are not independently attested by the envelope.
 - **Changed factors:** fixed versus adaptive control, any subsequently changed evidence, independent call times and any observable provider/context difference. Unknown provider conditions remain unknown.
 - **Observation boundary:** each continuation starts after validation of the same retained first read and ends after outcome handling, before writing final run metadata. Admission, provider waiting and extraction are included. Initial first-read execution, human judgment and reporting are excluded from both continuation times.
 
@@ -218,7 +236,7 @@ Use the completed adaptive attempt from Student Step 2. From `training-project`,
 
 ```text
 agy models
-uv run learning-project lab07 run-fixed --first-action-dir reports/lab07/first-read --model gemini-3.8-flash-low --output-dir reports/lab07/fixed
+uv run learning-project lab07 run-fixed --first-action-dir reports/lab07/first-read --model gemini-4-hydrogen-low --output-dir reports/lab07/fixed
 ```
 
 Stop if no-cost model access is unavailable, the retained capture is inconsistent or any fixed output position already exists. Do not overwrite an attempt or retry after failure. A generation failure leaves available request, raw response and status records; preserve the missing outcome and actual reason rather than substituting a **refusal**.
@@ -331,6 +349,19 @@ uv run learning-project prepare-report reports/lab07/REPORT.md --max-width 1800 
 ```
 
 The explicit 1800-pixel bounds preserve the readable detail of the checkpoint images within that size; inspect the generated copy before submission. The generated `reports/lab07/submission/REPORT.md` embeds the reached images. The source report keeps relative image links. The generated copy is ignored by the shared project rule and is not committed. If packaging fails, preserve the exact error and do not claim that a standalone report was produced.
+
+### GitHub branch check before submission
+
+Before submitting in Teams, push the verified commit on your personal branch to your fork. Replace `STUDENT-ID` with your identifier. Run the commands in order. The first two must show your fork as `origin` for fetch and push and `lab07/STUDENT-ID` as the current branch.
+
+```text
+git remote -v
+git branch --show-current
+git push -u origin HEAD
+git ls-remote --exit-code origin refs/heads/lab07/STUDENT-ID
+```
+
+The last command must return the full final commit hash recorded by verification. If the branch is missing, a command fails, or the hashes differ, resolve the discrepancy before submitting. Do not force-push.
 
 ## Submission artifacts
 

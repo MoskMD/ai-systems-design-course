@@ -1,5 +1,7 @@
 # Module 05: **RAG** and Context Engineering — Laboratory
 
+Last updated: 2026-12-04
+
 > **Status:** Ready for Students — English laboratory and Ukrainian translation approved by the instructor on 2026-10-27
 
 ## Goal
@@ -53,7 +55,7 @@ After completing the laboratory, the student can:
 - Laboratories 01–04 completed on personal branches.
 - The current `training-project` release synchronized and its dependencies installed with the project instructions.
 - Authenticated AGY access from Laboratory 02.
-- AGY model catalogue containing `gemini-3.8-flash-medium` and sufficient AGY quota for six generation runs.
+- AGY model catalogue containing `gemini-4-hydrogen-medium` and sufficient AGY quota for six generation runs.
 - A fork of the course repository with permission to create and push a personal branch.
 - A Windows workstation with a local administrator account, or a Linux or macOS workstation with equivalent rights to install project dependencies and write under the repository tree. Course laboratories assume administrator rights on Windows and are not adapted for limited Windows accounts.
 
@@ -68,19 +70,29 @@ The course supplies:
 - **shared experiment protocol** `SEP-05-1`, three development **evaluation cases**, two **configuration roles**, the two-check **rubric**, and five **acceptance conditions**;
 - project commands, deterministic verifiers, and the Laboratory 05 report fixture.
 
-Create the personal Laboratory 05 branch from the completed Laboratory 04 branch. Initialize the source report and screenshot directory before running any Laboratory 05 operation.
+Initialize the source report and screenshot directory before running any Laboratory 05 operation.
+
+### Personal branch
+
+Start from the completed `lab04/STUDENT-ID` branch. Replace `STUDENT-ID` with your identifier. Create the branch only from a clean working tree. If `lab05/STUDENT-ID` already exists, do not recreate it: run `git switch lab05/STUDENT-ID` and check its name.
+
+```text
+git switch lab04/STUDENT-ID
+git switch -c lab05/STUDENT-ID
+git branch --show-current
+```
+
+Run the commands one at a time. Stop if a command fails. Continue only if `git branch --show-current` shows `lab05/STUDENT-ID`.
 
 ## Steps
 
-### Student Step 1 — Create the branch and initialize the report route
+### Student Step 1 — Initialize the report
 
 Start from the repository root.
 
 Windows PowerShell:
 
 ```powershell
-git switch lab04/<student-id>
-git switch -c lab05/<student-id>
 cd .\training-project
 New-Item -ItemType Directory -Force reports/lab05/screenshots | Out-Null
 if (-not (Test-Path reports/lab05/REPORT.md)) { Copy-Item fixtures/lab05/REPORT.md reports/lab05/REPORT.md }
@@ -89,8 +101,6 @@ if (-not (Test-Path reports/lab05/REPORT.md)) { Copy-Item fixtures/lab05/REPORT.
 Linux and macOS:
 
 ```bash
-git switch lab04/<student-id>
-git switch -c lab05/<student-id>
 cd training-project
 mkdir -p reports/lab05/screenshots
 test -f reports/lab05/REPORT.md || cp fixtures/lab05/REPORT.md reports/lab05/REPORT.md
@@ -403,7 +413,7 @@ The two configurations may use the same AGY model identifier. When the two confi
 
 The **bounded model request** must already exist at `reports/lab05/context-construction/bounded-model-request.json` and identify `BMR-05-1`. The student must have authenticated AGY access from Laboratory 02. The executable path requires no paid API call. AGY quota and provider waiting time remain external availability constraints.
 
-From `AI_Systems_Design/training-project`, the student runs every command in Student Steps 11–13. Before preparing the generation cases, the student runs `agy models` and confirms the presence of `gemini-3.8-flash-medium`. If the model identifier is absent or AGY quota is unavailable, the student stops without changing the **shared experiment protocol** and preserves the displayed availability message for diagnosis.
+From `AI_Systems_Design/training-project`, the student runs every command in Student Steps 11–13. Before preparing the generation cases, the student runs `agy models` and confirms the presence of `gemini-4-hydrogen-medium`. If the model identifier is absent or AGY quota is unavailable, the student stops without changing the **shared experiment protocol** and preserves the displayed availability message for diagnosis.
 
 ### Student Step 11 — Prepare the generation cases
 
@@ -413,8 +423,8 @@ Windows PowerShell:
 agy models
 uv run learning-project lab05 prepare-generation-cases `
   --report-dir reports/lab05 `
-  --baseline-model-id gemini-3.8-flash-medium `
-  --candidate-model-id gemini-3.8-flash-medium `
+  --baseline-model-id gemini-4-hydrogen-medium `
+  --candidate-model-id gemini-4-hydrogen-medium `
   --by "<student-id>"
 ```
 
@@ -424,8 +434,8 @@ Linux and macOS:
 agy models
 uv run learning-project lab05 prepare-generation-cases \
   --report-dir reports/lab05 \
-  --baseline-model-id gemini-3.8-flash-medium \
-  --candidate-model-id gemini-3.8-flash-medium \
+  --baseline-model-id gemini-4-hydrogen-medium \
+  --candidate-model-id gemini-4-hydrogen-medium \
   --by "<student-id>"
 ```
 
@@ -777,6 +787,19 @@ The work is ready for demonstration only when all of the following success condi
 6. `learning-project prepare-report reports/lab05/REPORT.md` produces `reports/lab05/submission/REPORT.md` with six embedded images.
 
 A failed check is a stopping condition, not permission to delete or overwrite recorded evidence. Preserve the failing message and follow the stopping path named in the owning student step.
+
+### GitHub branch check before submission
+
+Before submitting in Teams, push the verified commit on your personal branch to your fork. Replace `STUDENT-ID` with your identifier. Run the commands in order. The first two must show your fork as `origin` for fetch and push and `lab05/STUDENT-ID` as the current branch.
+
+```text
+git remote -v
+git branch --show-current
+git push -u origin HEAD
+git ls-remote --exit-code origin refs/heads/lab05/STUDENT-ID
+```
+
+The last command must return the full final commit hash recorded by verification. If the branch is missing, a command fails, or the hashes differ, resolve the discrepancy before submitting. Do not force-push.
 
 ## Submission artifacts
 

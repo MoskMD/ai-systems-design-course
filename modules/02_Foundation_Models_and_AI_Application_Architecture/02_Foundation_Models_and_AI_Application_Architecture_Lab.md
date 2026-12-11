@@ -1,5 +1,7 @@
 # Module 02: Foundation Models and AI Application Architecture — Laboratory
 
+Last updated: 2026-12-04
+
 > **Status:** Ready for Students — revised opening structure approved by the instructor on 2026-09-22
 
 ## Goal
@@ -47,15 +49,20 @@ The mandatory path does not require purchasing model API access. A no-cost stude
 
 The student begins with the completed Laboratory 01 fork and external vault. The vault contains `README.md` and `sources/module-01-ai-engineering-foundations.md`; it does not yet contain `concepts/structured-output.md`. The Laboratory 01 proposal, decision, and accepted boundary remain unchanged and stay outside the Laboratory 02 digest chain.
 
-Before the first Laboratory 02 command, synchronize the published course state and create a personal branch so upstream-owned files stay current and laboratory work stays on the student branch:
+### Personal branch
 
-```powershell
+Start from `main`, synchronized with the course repository. Replace `STUDENT-ID` with your identifier. Create the branch only from a clean working tree. If `lab02/STUDENT-ID` already exists, do not recreate it: run `git switch lab02/STUDENT-ID` and check its name.
+
+```text
 git switch main
 git fetch upstream
 git merge upstream/main
 git push origin main
-git switch -c lab02/<student-id>
+git switch -c lab02/STUDENT-ID
+git branch --show-current
 ```
+
+Run the commands one at a time. Stop if a command fails. Continue only if `git branch --show-current` shows `lab02/STUDENT-ID`.
 
 A student who has not yet published Laboratory 01 should first complete and push that work; the synchronization above must not discard unpublished work.
 
@@ -516,6 +523,19 @@ The self-study sequence is ready for the scheduled demonstration only when all o
 - the ignored local `reports/lab02/submission/REPORT.md` contains the same report with all six images embedded and is absent from Git;
 - committed paths are under `training-project/reports/` and `training-project/student/` only;
 - the submitted evidence contains no credentials, tokens, payment-card data, or complete vault content.
+
+### GitHub branch check before submission
+
+After the push described above, check the branch in your fork before submitting in Teams. Replace `STUDENT-ID` with your identifier. Run the commands in order. The first two must show your fork as `origin` for fetch and push and `lab02/STUDENT-ID` as the current branch.
+
+```text
+git remote -v
+git branch --show-current
+git rev-parse HEAD
+git ls-remote --exit-code origin refs/heads/lab02/STUDENT-ID
+```
+
+The last command must return the same hash as local `HEAD`. In this lab the branch tip is the packaging commit, while the report identifies the earlier verified evidence commit. If the branch is missing, a command fails, or the hashes differ, resolve the discrepancy before submitting. Do not force-push.
 
 ## Submission artifacts
 

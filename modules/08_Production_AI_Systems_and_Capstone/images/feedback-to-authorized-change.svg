@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1140" viewBox="0 0 1120 1140" role="img" aria-labelledby="title desc">
+  <title id="title">Operational feedback informs a separately authorized application change</title>
+  <desc id="desc">Illustrative responsibilities for operational improvement, not an observed run or automatic update. User feedback and permitted operational records inform operator and engineering investigation. The engineering team identifies one candidate application change and fixes both compared configurations before final held-out evaluation. A human evaluator judges responses; task outcomes, resources and recovery checks remain separate. The engineering team submits its bounded configuration decision to the person authorized to approve the declared use. That person may permit continued use, a change, or require a stop. The operator performs only the authorized action. Later observations return to investigation through feedback collection. Original course composition adapts only comparison before replacement from Designing Machine Learning Systems Figure 9-1; training is not required.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#425a70"/></marker>
+    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#172c40;font-size:18px}.title{font-size:25px;font-weight:700}.head{font-weight:700;font-size:19px}.small{font-size:16px}.flow{fill:none;stroke:#425a70;stroke-width:2;marker-end:url(#arrow)}.box{stroke-width:2;rx:8}</style>
+  </defs>
+  <rect width="1120" height="1140" fill="#fff"/>
+  <text x="30" y="35" class="title">From user reports to authorized application change</text>
+  <text x="30" y="65">Illustrative responsibilities • arrows carry information, not automatic permission</text>
+  <path d="M470 185 V227" class="flow"/><text x="490" y="212" class="small">Permitted task-linked observations</text>
+  <path d="M470 320 V357" class="flow"/><text x="490" y="344" class="small">Diagnosed problem or explicit uncertainty</text>
+  <path d="M470 450 V487" class="flow"/><text x="490" y="474" class="small">Identified configurations and frozen conditions</text>
+  <path d="M470 610 V647" class="flow"/><text x="490" y="634" class="small">Separate judgments and operational evidence</text>
+  <path d="M470 740 V777" class="flow"/><text x="490" y="764" class="small">Bounded proposal and unresolved limits</text>
+  <path d="M470 880 V917" class="flow"/><text x="490" y="904" class="small">Permission, conditions or a required stop</text>
+  <path d="M900 970 H1080 V137 H903" class="flow" stroke-dasharray="7 5"/>
+  <text x="929" y="365" class="small">Later events</text><text x="929" y="388" class="small">and permitted</text><text x="929" y="411" class="small">user reports</text>
+  <rect x="40" y="95" width="860" height="90" class="box" fill="#e8f0f7" stroke="#496b88"/>
+  <text x="60" y="125" class="head">User reports + application records</text>
+  <text x="60" y="152">Link <tspan font-weight="700">user feedback</tspan> to the task, version and inspectable records</text>
+  <text x="60" y="176" class="small">A preference or complaint is not a response-quality judgment</text>
+  <rect x="40" y="230" width="860" height="90" class="box" fill="#f4f7fa" stroke="#8296a6"/>
+  <text x="60" y="259" class="head">Operator + engineering team investigate</text>
+  <text x="60" y="286">Inspect actual inputs, returns, admission and delivery to the model</text>
+  <text x="60" y="310" class="small">Missing records limit the diagnosis; a symptom alone does not establish cause</text>
+  <rect x="40" y="360" width="860" height="90" class="box" fill="#f4f7fa" stroke="#8296a6"/>
+  <text x="60" y="389" class="head">Engineering team prepares one application change</text>
+  <text x="60" y="416">Fix the <tspan font-weight="700">experiment baseline</tspan> and <tspan font-weight="700">candidate configuration</tspan></text>
+  <text x="60" y="440" class="small">Investigated cases support <tspan font-weight="700">regression checks</tspan>; preserve unexamined <tspan font-weight="700">held-out cases</tspan></text>
+  <rect x="40" y="490" width="860" height="120" class="box" fill="#f1effb" stroke="#7c6caa"/>
+  <text x="60" y="520" class="head">Human evaluator + operator supply distinct checks</text>
+  <text x="60" y="548">Judge actual responses against the <tspan font-weight="700">rubric</tspan>; report task accomplishment separately</text>
+  <text x="60" y="575">Retain resource, failure, compatibility and required recovery evidence</text>
+  <text x="60" y="600" class="small">Final comparison on <tspan font-weight="700">held-out cases</tspan> follows configuration fixing; retain failed work</text>
+  <rect x="40" y="650" width="860" height="90" class="box" fill="#edf7f1" stroke="#528569"/>
+  <text x="60" y="679" class="head">Engineering team interprets the complete evidence</text>
+  <text x="60" y="706">Apply the frozen <tspan font-weight="700">acceptance conditions</tspan> separately to each configuration</text>
+  <text x="60" y="730" class="small">Record the <tspan font-weight="700">bounded configuration decision</tspan> for the evaluated use</text>
+  <rect x="40" y="780" width="860" height="100" class="box" fill="#fff7e7" stroke="#af8a42"/>
+  <text x="60" y="810" class="head">Person authorized to approve the declared application use decides</text>
+  <text x="60" y="839">Continue unchanged, permit the identified change, or stop / restrict the use</text>
+  <text x="60" y="865" class="small">Successful checks alone do not release a version or grant canonical-write permission</text>
+  <rect x="40" y="920" width="860" height="100" class="box" fill="#e8f0f7" stroke="#496b88"/>
+  <text x="60" y="950" class="head">Operator performs only the permitted operational action</text>
+  <text x="60" y="979">Retain conditions, actual outcomes and remaining unknowns</text>
+  <text x="60" y="1005" class="small">Stopped user-facing use does not prohibit separately authorized isolated checks</text>
+  <text x="30" y="1060" class="small">Original course composition: comparison-before-replacement relation adapted from DMLS Figure 9-1.</text>
+  <text x="30" y="1087" class="small">Investigation, protected evaluation and separate authorization are course additions; no automatic update.</text>
+  <text x="30" y="1114" class="small">Read-only task: this <tspan font-weight="700">feedback loop</tspan> does not authorize changes to the <tspan font-weight="700">canonical knowledge collection</tspan>.</text>
+</svg>

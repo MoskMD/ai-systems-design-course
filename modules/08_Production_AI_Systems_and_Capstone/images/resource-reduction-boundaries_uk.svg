@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700" role="img" aria-labelledby="title description">
+<title id="title">Три різні місця скорочення повторюваної роботи</title>
+<desc id="description">Три альтернативні механізми, а не послідовні кроки. У застосунку скорочення наданого входу все одно потребує нового виклику й відповіді. У сервісі моделі стан префікса, що збігається, може використовуватися повторно, але новий вхід опрацьовується й генерується нова відповідь. Для сховища, яким керує застосунок, дозволений результат, що відповідає умовам збігу, може пройти поточні перевірки до відповідного споживача без повторення операції, яка його породила. Для результату інформаційного пошуку цим споживачем є відбір одиниць інформаційного пошуку; для збереженої відповіді — шлях доставлення. Стрілки показують прямий потік входу або результату в кожному рядку, а не спільне виконання між рядками. Гілки відсутності збігу, інвалідації, заборони, повторної спроби та збою не показано.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#235b74"/></marker></defs>
+<rect width="1120" height="700" fill="#fff"/>
+<g font-family="sans-serif" fill="#152e3b" font-size="14">
+<text x="560" y="36" text-anchor="middle" font-size="21">Менший вхід, повторне використання обчислень чи результату?</text>
+<text x="560" y="65" text-anchor="middle">Кожен рядок усуває іншу роботу; жоден не встановлює якості відповіді.</text>
+<text x="25" y="118" font-size="20">1. Скорочення входу застосунку</text>
+<rect x="25" y="140" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="175" y="170" text-anchor="middle">Збережена інформація завдання</text>
+<text x="175" y="195" text-anchor="middle">Відібрати потрібне наступному виклику</text>
+<rect x="410" y="140" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="560" y="170" text-anchor="middle">Менший поточний вхід</text>
+<text x="560" y="195" text-anchor="middle">Викликати модель</text>
+<rect x="795" y="140" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="945" y="170" text-anchor="middle">Нова відповідь</text>
+<text x="945" y="195" text-anchor="middle">Перевірити до використання</text>
+<path d="M325 179 H405" fill="none" stroke="#235b74" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M710 179 H790" fill="none" stroke="#235b74" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="25" y="247">Початкове завдання й потрібні свідчення мають залишатися доступними.</text>
+<text x="25" y="303" font-size="20">2. Повторне використання обчислень сервісу моделі</text>
+<rect x="25" y="325" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="175" y="355" text-anchor="middle">Поточний запит до моделі</text>
+<text x="175" y="380" text-anchor="middle">Незмінний префікс + новий вхід</text>
+<rect x="410" y="325" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="560" y="355" text-anchor="middle">Використати стан префікса за збігу</text>
+<text x="560" y="380" text-anchor="middle">Опрацювати новий вхід; генерувати</text>
+<rect x="795" y="325" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="945" y="355" text-anchor="middle">Нова відповідь</text>
+<text x="945" y="380" text-anchor="middle">Перевірити до використання</text>
+<path d="M325 364 H405" fill="none" stroke="#235b74" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M710 364 H790" fill="none" stroke="#235b74" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="25" y="432">Придатний збіг префікса повторно використовує внутрішній стан, а не попередню відповідь.</text>
+<text x="25" y="488" font-size="20">3. Повторне використання готового результату під керуванням застосунку</text>
+<rect x="25" y="510" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="175" y="540" text-anchor="middle">Поточний запит на операцію</text>
+<text x="175" y="565" text-anchor="middle">Знайти результат за умовами збігу</text>
+<rect x="410" y="510" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="560" y="540" text-anchor="middle">Збережений результат + залежності</text>
+<text x="560" y="565" text-anchor="middle">Перевірити актуальність і доступ</text>
+<rect x="795" y="510" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="945" y="540" text-anchor="middle">Дозволений результат</text>
+<text x="945" y="565" text-anchor="middle">Поточні перевірки; потім споживач</text>
+<path d="M325 549 H405" fill="none" stroke="#235b74" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M710 549 H790" fill="none" stroke="#235b74" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="25" y="617" font-size="12">Результат інформаційного пошуку → <tspan font-weight="700">відбір одиниць інформаційного пошуку</tspan>; збережена відповідь → доставлення. Без виклику, що породжує результат.</text>
+<text x="560" y="664" text-anchor="middle">Ілюстративні альтернативи; шляхи відсутності збігу, інвалідації, заборони та збою не показано.</text>
+</g></svg>

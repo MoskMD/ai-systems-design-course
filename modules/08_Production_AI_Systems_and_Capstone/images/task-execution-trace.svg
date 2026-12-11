@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="840" viewBox="0 0 1120 840" role="img" aria-labelledby="title desc">
+  <title id="title">One task, its initiated operations and a separate answer judgment</title>
+  <desc id="desc">Constructed application-side execution trace. Task T-4 runs from zero to eleven seconds and initiates source preparation from zero to one, model invocation I-4a from one to four with a usage-limit failure, retry waiting from four to six, model invocation I-4b from six to ten returning a response, and delivery checks from ten to eleven. Branch connectors identify the initiating task, not data transfers. After the application returns the explanation, a human evaluator judges the delivered response outside the task interval. Stated times are illustrative, not measured.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#425a70"/></marker>
+    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#172c40;font-size:17px}.title{font-size:25px;font-weight:700}.head{font-weight:700;font-size:19px}.small{font-size:16px}.time{font-size:19px;font-weight:700}.branch{fill:none;stroke:#425a70;stroke-width:2;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1120" height="840" fill="#fff"/>
+  <text x="30" y="35" class="title">Execution trace: one prerequisite task and its operations</text>
+  <text x="30" y="64">Constructed example • application-side clock • sequential operations</text>
+  <path d="M65 170 V577" fill="none" stroke="#425a70" stroke-width="2"/>
+  <path d="M65 257 H108" class="branch"/>
+  <path d="M65 337 H108" class="branch"/>
+  <path d="M65 417 H108" class="branch"/>
+  <path d="M65 497 H108" class="branch"/>
+  <path d="M65 577 H108" class="branch"/>
+  <path d="M600 609 V697" class="branch" stroke-dasharray="7 5"/>
+  <rect x="30" y="90" width="1060" height="80" rx="8" fill="#e8f0f7" stroke="#496b88" stroke-width="2"/>
+  <text x="50" y="121" class="head">Task T-4 — explain why embedding-based retrieval needs a query embedding</text>
+  <text x="1070" y="121" text-anchor="end" class="time">0–11 s</text>
+  <text x="50" y="150">From question acceptance to the application's final returned outcome; read-only task</text>
+  <text x="110" y="202" class="small">Branches identify T-4 as the initiating task. Read the operation rows from top to bottom.</text>
+  <rect x="110" y="225" width="980" height="64" rx="7" fill="#f4f7fa" stroke="#8296a6"/>
+  <text x="130" y="251" class="head">Source lookup and request preparation</text>
+  <text x="1070" y="251" text-anchor="end" class="time">0–1 s</text>
+  <text x="130" y="276">Identify the source snapshot, <tspan font-weight="700">index version</tspan> and evidence admitted to the request</text>
+  <rect x="110" y="305" width="980" height="64" rx="7" fill="#fff0ec" stroke="#b7644b"/>
+  <text x="130" y="331" class="head">Model invocation I-4a — usage-limit failure</text>
+  <text x="1070" y="331" text-anchor="end" class="time">1–4 s</text>
+  <text x="130" y="356">No response body returned; unavailable usage is not zero</text>
+  <rect x="110" y="385" width="980" height="64" rx="7" fill="#fff7e7" stroke="#af8a42"/>
+  <text x="130" y="411" class="head">Application waits before one permitted further attempt</text>
+  <text x="1070" y="411" text-anchor="end" class="time">4–6 s</text>
+  <text x="130" y="436">The retry policy permits this wait and attempt; elapsed time remains part of T-4</text>
+  <rect x="110" y="465" width="980" height="64" rx="7" fill="#edf7f1" stroke="#528569"/>
+  <text x="130" y="491" class="head">Model invocation I-4b — complete response returned</text>
+  <text x="1070" y="491" text-anchor="end" class="time">6–10 s</text>
+  <text x="130" y="516">A completed service exchange does not establish explanation quality</text>
+  <rect x="110" y="545" width="980" height="64" rx="7" fill="#f4f7fa" stroke="#8296a6"/>
+  <text x="130" y="571" class="head">Application checks delivery conditions and returns the explanation</text>
+  <text x="1070" y="571" text-anchor="end" class="time">10–11 s</text>
+  <text x="130" y="596">The declared application-task interval ends at the returned outcome</text>
+  <text x="620" y="652" class="small">Delivered explanation — input to the later judgment</text>
+  <rect x="110" y="700" width="980" height="80" rx="8" fill="#f1effb" stroke="#7c6caa" stroke-width="2"/>
+  <text x="130" y="731" class="head">Human evaluator judges the actual response against the rubric</text>
+  <text x="130" y="760">After delivery; outside the declared 0–11 s application-task interval</text>
+  <text x="30" y="817" class="small">Illustrative selected path: no hidden service timings, alternate outcomes or quality verdict are shown.</text>
+</svg>

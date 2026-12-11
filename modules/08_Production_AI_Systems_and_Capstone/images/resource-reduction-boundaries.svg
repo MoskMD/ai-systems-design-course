@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700" role="img" aria-labelledby="title description">
+<title id="title">Three distinct places to reduce repeated work</title>
+<desc id="description">Three alternative mechanisms, not consecutive steps. In the application, reducing the supplied input still requires a new invocation and response. In the model service, matching prefix state can be reused, but new input is processed and a new response generated. For an application-owned store, a permitted matching result can go through current checks to the appropriate consumer without repeating the operation that produced it. For a retrieval result that consumer is retrieval-unit selection; for a stored response it is the delivery path. Arrows show the forward input or result flow within each row, not a shared cross-row execution. Miss, invalidation, denial, retry and failure branches are omitted.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#235b74"/></marker></defs>
+<rect width="1120" height="700" fill="#fff"/>
+<g font-family="sans-serif" fill="#152e3b" font-size="17">
+<text x="560" y="36" text-anchor="middle" font-size="23">Less input, reused computation, or a reused result?</text>
+<text x="560" y="65" text-anchor="middle">Each row avoids different work; none establishes answer quality.</text>
+<text x="25" y="118" font-size="20">1. Application input reduction</text>
+<rect x="25" y="140" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="175" y="170" text-anchor="middle">Retained task information</text>
+<text x="175" y="195" text-anchor="middle">Select what the next call needs</text>
+<rect x="410" y="140" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="560" y="170" text-anchor="middle">Smaller current input</text>
+<text x="560" y="195" text-anchor="middle">Invoke the model</text>
+<rect x="795" y="140" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="945" y="170" text-anchor="middle">New response</text>
+<text x="945" y="195" text-anchor="middle">Check before use</text>
+<path d="M325 179 H405" fill="none" stroke="#235b74" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M710 179 H790" fill="none" stroke="#235b74" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="25" y="247">The original task and required evidence must remain available.</text>
+<text x="25" y="303" font-size="20">2. Model-service computation reuse</text>
+<rect x="25" y="325" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="175" y="355" text-anchor="middle">Current model request</text>
+<text x="175" y="380" text-anchor="middle">Unchanged prefix + new input</text>
+<rect x="410" y="325" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="560" y="355" text-anchor="middle">Reuse matching prefix state</text>
+<text x="560" y="380" text-anchor="middle">Process new input; generate</text>
+<rect x="795" y="325" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="945" y="355" text-anchor="middle">New response</text>
+<text x="945" y="380" text-anchor="middle">Check before use</text>
+<path d="M325 364 H405" fill="none" stroke="#235b74" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M710 364 H790" fill="none" stroke="#235b74" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="25" y="432">An eligible prefix match reuses internal state, not an earlier answer.</text>
+<text x="25" y="488" font-size="20">3. Application-owned completed-result reuse</text>
+<rect x="25" y="510" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="175" y="540" text-anchor="middle">Current operation request</text>
+<text x="175" y="565" text-anchor="middle">Look up a matching result</text>
+<rect x="410" y="510" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="560" y="540" text-anchor="middle">Stored result + dependencies</text>
+<text x="560" y="565" text-anchor="middle">Check freshness and access</text>
+<rect x="795" y="510" width="300" height="78" rx="9" fill="#eef5f8" stroke="#235b74" stroke-width="2"/>
+<text x="945" y="540" text-anchor="middle">Permitted result</text>
+<text x="945" y="565" text-anchor="middle">Current checks; then consumer</text>
+<path d="M325 549 H405" fill="none" stroke="#235b74" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M710 549 H790" fill="none" stroke="#235b74" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="25" y="617">Retrieval return → <tspan font-weight="700">retrieval-unit selection</tspan>; stored response → delivery. No producing call.</text>
+<text x="560" y="664" text-anchor="middle">Illustrative alternatives; miss, invalidation, denial and failure paths are not drawn.</text>
+</g></svg>

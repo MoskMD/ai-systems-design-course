@@ -11,9 +11,6 @@ from .lab02 import REQUEST_ID, SLUG_RE, record_run_metadata
 from .workflow import WorkflowError
 
 
-DEFAULT_AGY_MODEL = "gemini-3.8-flash-low"
-
-
 def run_agy(
     *,
     report_dir: Path,

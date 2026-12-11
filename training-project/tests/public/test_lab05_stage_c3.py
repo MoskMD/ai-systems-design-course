@@ -208,6 +208,8 @@ class GenerationPreparationTests(unittest.TestCase):
         self.assertEqual(metadata["evaluation case id"], "EC-05-1")
         self.assertEqual(metadata["recorded by"], "student-01")
         self.assertEqual(metadata["evidence kind"], "live")
+        command = seen_commands[0]
+        self.assertEqual(json.loads(command[command.index("--settings") + 1]), {"useG1Credits": False})
         self.assertIn("Do not call any tool", seen_commands[0][2])
         self.assertIn("name the task instruction id", seen_commands[0][2])
         self.assertIn("name the actor and retrieval unit id", seen_commands[0][2])

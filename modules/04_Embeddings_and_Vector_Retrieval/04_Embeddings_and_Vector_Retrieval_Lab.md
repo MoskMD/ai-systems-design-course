@@ -1,5 +1,7 @@
 # Module 04: Embeddings and Vector Retrieval — Laboratory
 
+Last updated: 2026-12-04
+
 > **Status:** Ready for Students — English laboratory and Ukrainian translation approved by the instructor on 2026-10-13
 
 ## Goal
@@ -80,13 +82,25 @@ The student performs:
 - verification of every explicit numerator and denominator;
 - the bounded configuration decision.
 
-Create the Laboratory 04 branch from the completed Laboratory 03 branch, then initialize the source report and screenshot directory before running any Laboratory 04 operation.
+### Personal branch
+
+Start from the completed `lab03/STUDENT-ID` branch. Replace `STUDENT-ID` with your identifier. Create the branch only from a clean working tree. If `lab04/STUDENT-ID` already exists, do not recreate it: run `git switch lab04/STUDENT-ID` and check its name.
+
+```text
+git switch lab03/STUDENT-ID
+git switch -c lab04/STUDENT-ID
+git branch --show-current
+```
+
+Run the commands one at a time. Stop if a command fails. Continue only if `git branch --show-current` shows `lab04/STUDENT-ID`.
+
+### Report initialization
+
+After checking the branch, initialize the report and screenshot directory before running any Laboratory 04 operation.
 
 Windows PowerShell:
 
 ```powershell
-git switch lab03/<student-id>
-git switch -c lab04/<student-id>
 cd .\training-project
 New-Item -ItemType Directory -Force .\reports\lab04\screenshots | Out-Null
 if (-not (Test-Path .\reports\lab04\REPORT.md)) {
@@ -97,8 +111,6 @@ if (-not (Test-Path .\reports\lab04\REPORT.md)) {
 Linux and macOS:
 
 ```bash
-git switch lab03/<student-id>
-git switch -c lab04/<student-id>
 cd training-project
 mkdir -p reports/lab04/screenshots
 test -f reports/lab04/REPORT.md || cp fixtures/lab04/REPORT.md reports/lab04/REPORT.md
@@ -603,6 +615,18 @@ Do not edit or amend committed evidence after final verification. Only `reports/
 ## Final verification
 
 The complete work is ready for demonstration only when the public tests and domain verification pass, the completed source report contains all six checkpoint links, the exact branch head passes final verification, and the three post-commit submission files exist without changing committed evidence.
+
+### GitHub branch check before submission
+
+After the push described above, check the branch in your fork before submitting in Teams. Replace `STUDENT-ID` with your identifier. Run the commands in order. The first two must show your fork as `origin` for fetch and push and `lab04/STUDENT-ID` as the current branch.
+
+```text
+git remote -v
+git branch --show-current
+git ls-remote --exit-code origin refs/heads/lab04/STUDENT-ID
+```
+
+The last command must return the full final commit hash recorded by verification. If the branch is missing, a command fails, or the hashes differ, resolve the discrepancy before submitting. Do not force-push.
 
 ## Submission artifacts
 
